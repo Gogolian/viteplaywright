@@ -52,6 +52,7 @@ Key options: `--out`, `--threshold` (0–1, default 0.1), `--no-open`.
 
 Scans all pairs in `e2e/figma-designs/` + `e2e/snapshots/`, runs diffs, writes
 `test-results/visual-report.html` and opens it in the browser. Supports:
+
 - Sidebar list of all pairs with % badges (green ≤5%, yellow ≤15%, red >15%)
 - Side-by-side (Figma | Screenshot | Diff) and Diff-only tabs
 - Click any image to open fullscreen lightbox (Esc to close)
@@ -92,8 +93,8 @@ test-results/
 
 ## How to compare a component to a Figma image
 
-When a user asks something like *"compare the header to the Figma mock"* or
-*"how similar is this component to the design?"*, follow these steps:
+When a user asks something like _"compare the header to the Figma mock"_ or
+_"how similar is this component to the design?"_, follow these steps:
 
 **If the dev server is already running (`npm run dev`):**
 
@@ -112,16 +113,17 @@ npm run dev &   # or advise the user to run it
 ```
 
 **If the Figma PNG does not exist yet**, tell the user:
+
 > Export the frame from Figma as PNG at 1× scale  
 > (Select frame → Right panel → Export → PNG 1× → Export)  
 > and save it to `e2e/figma-designs/<name>.png`
 
 **Pairing convention** — filenames must match:
 
-| Figma export                     | Snapshot or screenshot to diff against |
-| -------------------------------- | --------------------------------------- |
-| `e2e/figma-designs/home-full.png` | `e2e/snapshots/visual/visual/home.visual.spec.ts/home-full.png` |
-| `e2e/figma-designs/home-header.png` | captured with `npm run screenshot -- --selector header` |
+| Figma export                        | Snapshot or screenshot to diff against                          |
+| ----------------------------------- | --------------------------------------------------------------- |
+| `e2e/figma-designs/home-full.png`   | `e2e/snapshots/visual/visual/home.visual.spec.ts/home-full.png` |
+| `e2e/figma-designs/home-header.png` | captured with `npm run screenshot -- --selector header`         |
 
 ---
 
@@ -138,8 +140,8 @@ test('MyComponent matches figma', async ({ page }) => {
   await page.goto('/my-route')
   await page.waitForLoadState('networkidle')
   await expectMatchesFigma(page, 'e2e/figma-designs/<name>.png', '<Test Name>', {
-    selector: '.my-component',   // omit for full page
-    threshold: 0.15,             // start relaxed, tighten later
+    selector: '.my-component', // omit for full page
+    threshold: 0.15, // start relaxed, tighten later
   })
 })
 ```
@@ -150,9 +152,9 @@ test('MyComponent matches figma', async ({ page }) => {
 
 ## Threshold guide
 
-| `threshold` | meaning |
-| ----------- | ------- |
-| `0.05` | strict — only 5% of pixels may differ |
-| `0.10` | default |
-| `0.15` | relaxed — good starting point when fonts differ from Figma |
-| `0.20` | very relaxed — for complex illustrations |
+| `threshold` | meaning                                                    |
+| ----------- | ---------------------------------------------------------- |
+| `0.05`      | strict — only 5% of pixels may differ                      |
+| `0.10`      | default                                                    |
+| `0.15`      | relaxed — good starting point when fonts differ from Figma |
+| `0.20`      | very relaxed — for complex illustrations                   |

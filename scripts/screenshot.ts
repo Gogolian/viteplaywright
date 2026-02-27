@@ -40,7 +40,7 @@ function hasFlag(name: string): boolean {
   return process.argv.includes(`--${name}`)
 }
 
-const url = arg('url')
+const url = arg('url')!
 const selector = arg('selector')
 const width = parseInt(arg('width') ?? '1280', 10)
 const height = parseInt(arg('height') ?? '720', 10)
