@@ -12,6 +12,8 @@
     "test:visual": "playwright test --project=visual",
     "test:visual:update": "playwright test --project=visual --update-snapshots",
     "visual-report": "node --import jiti/register scripts/visual-report.ts",
+    "screenshot": "node --import jiti/register scripts/screenshot.ts",
+    "diff": "node --import jiti/register scripts/diff.ts",
     "build-only": "vite build",
     "type-check": "vue-tsc --build",
     "lint": "run-s lint:*",
